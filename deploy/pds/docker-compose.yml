@@ -1,5 +1,9 @@
-# PDS mit deutscher Oberfläche als Portainer-Git-Stack. Das Image wird aus dem
-# Dockerfile im Hauptverzeichnis gebaut (Target "pds").
+# PDS mit deutscher Oberfläche. Das Image wird aus dem Dockerfile im
+# Hauptverzeichnis gebaut (Target "pds"):
+#   docker compose -f deploy/pds/docker-compose.yml up -d --build
+# Als Portainer-Git-Stack geht es nicht, weil das Repository Symlinks enthält.
+# Dort das Image vorher bauen und den Stack ohne "build" anlegen:
+#   docker build --target pds -t atproto-pds-de:local <Repository-URL>.git#osisa
 #
 # Pflichtvariablen: PDS_HOSTNAME, PDS_JWT_SECRET, PDS_ADMIN_PASSWORD,
 # PDS_PLC_ROTATION_KEY_K256_PRIVATE_KEY_HEX
