@@ -2,8 +2,7 @@
 # Dockerfile im Hauptverzeichnis gebaut (Target "pds").
 #
 # Pflichtvariablen: PDS_HOSTNAME, PDS_JWT_SECRET, PDS_ADMIN_PASSWORD,
-# PDS_PLC_ROTATION_KEY_K256_PRIVATE_KEY_HEX, DATA_DIR
-# DATA_DIR muss dem Benutzer 1000 (node) gehören.
+# PDS_PLC_ROTATION_KEY_K256_PRIVATE_KEY_HEX
 services:
   pds:
     build:
@@ -20,7 +19,7 @@ services:
     ports:
       - '${BIND_ADDR:-127.0.0.1}:${HOST_PORT:-3000}:3000'
     volumes:
-      - ${DATA_DIR:?DATA_DIR fehlt}:/app/data
+      - data:/app/data
     environment:
       PDS_HOSTNAME: ${PDS_HOSTNAME:?PDS_HOSTNAME fehlt}
       PDS_PORT: '3000'
@@ -48,3 +47,6 @@ services:
       options:
         max-size: '10m'
         max-file: '3'
+
+volumes:
+  data:
