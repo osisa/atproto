@@ -5,6 +5,10 @@ export const locales = {
     name: 'English',
     flag: '🇺🇸',
   },
+  de: {
+    name: 'Deutsch',
+    flag: '🇨🇭',
+  },
   es: {
     name: 'Español',
     flag: '🇪🇸',
