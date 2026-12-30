@@ -38,3 +38,7 @@ overrides:
   'protobufjs@>=8.0.0 <8.0.1': '>=8.0.1'
   'body-parser@<1.20.9': '^1.20.9'
   'body-parser@>=2.0.0 <2.4.0': '^2.4.0'
+  # https://github.com/advisories/GHSA-8r5x-fm3f-whwj
+  'handlebars@<4.7.10': '^4.7.10'
+  # https://github.com/advisories/GHSA-jqcg-44mw-7w3h
+  'proxy-addr@<2.0.8': '^2.0.8'

@@ -101,7 +101,8 @@ RUN pnpm run build:tooling \
  && rm /deploy/pnpm-lock.yaml /deploy/pnpm-workspace.yaml
 
 FROM node:24.22.2-alpine3.24 AS runtime
-RUN apk add --no-cache dumb-init
+# Pulls in the Alpine security updates released after the base image
+RUN apk upgrade --no-cache && apk add --no-cache dumb-init
 # Avoid zombie processes, handle signal forwarding
 ENTRYPOINT ["dumb-init", "--"]
 ENV NODE_ENV=production
