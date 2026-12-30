@@ -36,6 +36,21 @@ root lief, braucht einmalig `chown -R 1000:1000`.
 
 `PDS_JWT_SECRET` und `PDS_PLC_ROTATION_KEY_K256_PRIVATE_KEY_HEX` nie ändern (D-3).
 
+## Abgleich mit Bluesky
+
+Nach Spezifikation „Abgleich mit Bluesky“:
+
+```bash
+git fetch origin && git fetch https://github.com/bluesky-social/atproto.git main
+git log --oneline origin/main..FETCH_HEAD          # was ist neu?
+git push origin FETCH_HEAD:refs/heads/main         # nur vorspulen, nie --force
+git checkout osisa && git merge FETCH_HEAD
+pnpm install && pnpm --filter @atproto/oauth-provider-ui i18n:extract && pnpm build
+```
+
+Danach leere `msgstr` in `locales/de/messages.po` übersetzen und neue Mailtexte
+prüfen (L-3), die Tests aus `.github/workflows/osisa-pds.yaml` laufen lassen, pushen.
+
 ## Einladungen
 
 `deploy/pds/einladungen.sh https://pds.example.com 100` (R-2)

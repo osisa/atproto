@@ -172,6 +172,14 @@ ausdrückliche Freigabe des Betreibers.
 
 == Abgleich mit Bluesky
 
-. `main` mit `bluesky-social/atproto` abgleichen.
+Der Fork wird wöchentlich mit `bluesky-social/atproto` abgeglichen, bei
+Sicherheitsupdates sofort.
+
+. `main` auf den Stand von Bluesky bringen (nur vorspulen, B-1).
 . `main` in `osisa` übernehmen, Konflikte lösen, L-3 beachten.
+. Eigene Ausnahmen prüfen: Einträge unter `overrides`, die Bluesky inzwischen
+selbst angehoben hat, wieder entfernen.
 . Weiter wie unter CI/CD.
+
+U-1:: Der Abgleich ändert nur das Repository. Dev und Produktion erhalten den
+neuen Stand erst über CI/CD und mit Freigabe.
