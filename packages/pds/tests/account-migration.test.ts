@@ -208,7 +208,7 @@ describe('account migration', () => {
     const [mail] = sendMailMock.mock.lastCall!
     expect(mail.to).toBe(alice.email)
     expect(mail.subject).toEqual(
-      `Your Development PDS PLC update code is ${params.token}`,
+      `${params.token} ist Ihr Development PDS-Code zur Änderung der PLC-Identität`,
     )
     expect(mail.html).toContain('We received a request to update your PLC')
 

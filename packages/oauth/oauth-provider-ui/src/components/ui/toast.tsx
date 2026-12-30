@@ -1,5 +1,5 @@
 import { Toast as ToastPrimitive } from '@base-ui/react/toast'
-import { Trans } from '@lingui/react/macro'
+import { Trans, useLingui } from '@lingui/react/macro'
 import {
   CircleCheckIcon,
   InfoIcon,
@@ -203,11 +203,12 @@ function Toaster({
   toastManager = toast,
   ...props
 }: ToastPrimitive.Provider.Props) {
+  const { t } = useLingui()
   return (
     <ToastProvider toastManager={toastManager} {...props}>
       {children}
       <ToastPortal>
-        <ToastViewport>
+        <ToastViewport aria-label={t`Notifications`}>
           <ToastList />
         </ToastViewport>
       </ToastPortal>

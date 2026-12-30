@@ -470,7 +470,7 @@ describe('account', () => {
     const [mail] = sendMailMock.mock.lastCall!
     expect(mail.to).toEqual(email)
     expect(mail.subject).toBe(
-      `Your Development PDS password reset code is ${params.token}`,
+      `${params.token} ist Ihr Development PDS-Code zum Zurücksetzen des Passworts`,
     )
     expect(mail.html).toContain('Reset password')
     expect(mail.html).toContain('alice.test')

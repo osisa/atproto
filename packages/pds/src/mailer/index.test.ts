@@ -41,33 +41,33 @@ describe(ServerMailer, () => {
       note: 'sendSignInAuthFactor',
       send: (m: ServerMailer) =>
         m.sendSignInAuthFactor({ token, handle: null }, { to }),
-      subject: `Your Bluesky sign-in code is ${token}`,
+      subject: `${token} ist Ihr Bluesky-Code für die Anmeldung`,
     },
     {
       note: 'sendConfirmEmail',
       send: (m: ServerMailer) => m.sendConfirmEmail({ token }, { to }),
-      subject: `Your Bluesky email confirmation code is ${token}`,
+      subject: `${token} ist Ihr Bluesky-Code zur Bestätigung der E-Mail-Adresse`,
     },
     {
       note: 'sendUpdateEmail',
       send: (m: ServerMailer) => m.sendUpdateEmail({ token }, { to }),
-      subject: `Your Bluesky email update code is ${token}`,
+      subject: `${token} ist Ihr Bluesky-Code zur Änderung der E-Mail-Adresse`,
     },
     {
       note: 'sendResetPassword',
       send: (m: ServerMailer) =>
         m.sendResetPassword({ token, handle: 'alice.test' }, { to }),
-      subject: `Your Bluesky password reset code is ${token}`,
+      subject: `${token} ist Ihr Bluesky-Code zum Zurücksetzen des Passworts`,
     },
     {
       note: 'sendAccountDelete',
       send: (m: ServerMailer) => m.sendAccountDelete({ token }, { to }),
-      subject: `Your Bluesky account deletion code is ${token}`,
+      subject: `${token} ist Ihr Bluesky-Code zum Löschen des Kontos`,
     },
     {
       note: 'sendPlcOperation',
       send: (m: ServerMailer) => m.sendPlcOperation({ token }, { to }),
-      subject: `Your Bluesky PLC update code is ${token}`,
+      subject: `${token} ist Ihr Bluesky-Code zur Änderung der PLC-Identität`,
     },
   ])('$note', async ({ send, subject }) => {
     using sendMail = vi.fn<SendMail>(async () => ({}))
@@ -83,7 +83,7 @@ describe(ServerMailer, () => {
       { to },
     )
     expect(sendMail.mock.calls[0][0].subject).toBe(
-      `Your Example PDS sign-in code is ${token}`,
+      `${token} ist Ihr Example PDS-Code für die Anmeldung`,
     )
   })
 

@@ -20,13 +20,15 @@ export const createRouter = (ctx: AppContext): Router => {
                     \\/_/
 
 
-This is an AT Protocol Personal Data Server (aka, an atproto PDS)
+Dies ist ein Personal Data Server (PDS) für das AT Protocol
 
-Most API routes are under /xrpc/
+Konto erstellen und verwalten: /account
 
-      Code: https://github.com/bluesky-social/atproto
- Self-Host: https://github.com/bluesky-social/pds
-  Protocol: https://atproto.com
+Die meisten API-Routen liegen unter /xrpc/
+
+    Quellcode: https://github.com/bluesky-social/atproto
+Selbst hosten: https://github.com/bluesky-social/pds
+    Protokoll: https://atproto.com
 `)
   })
 

@@ -1767,3 +1767,11 @@ msgstr ""
 #: src/components/forms/fields/new-handle-field.tsx
 msgid "yourname"
 msgstr ""
+
+#: src/locales/locale-selector.tsx
+msgid "Interface language selector"
+msgstr "Interface language selector"
+
+#: src/components/ui/toast.tsx
+msgid "Notifications"
+msgstr "Notifications"

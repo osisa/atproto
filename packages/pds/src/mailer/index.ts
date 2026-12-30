@@ -44,7 +44,7 @@ export class ServerMailer {
   ) {
     // @TODO (later) handle locale in the template
     await this.sendTemplate('resetPassword', params, {
-      subject: this.codeSubject('password reset', params.token),
+      subject: this.codeSubject('zum Zurücksetzen des Passworts', params.token),
       ...mailOpts,
     })
   }
@@ -55,7 +55,7 @@ export class ServerMailer {
   ) {
     // @TODO (later) handle locale in the template
     await this.sendTemplate('deleteAccount', params, {
-      subject: this.codeSubject('account deletion', params.token),
+      subject: this.codeSubject('zum Löschen des Kontos', params.token),
       ...mailOpts,
     })
   }
@@ -66,7 +66,7 @@ export class ServerMailer {
   ) {
     // @TODO (later) handle locale in the template
     await this.sendTemplate('confirmEmail', params, {
-      subject: this.codeSubject('email confirmation', params.token),
+      subject: this.codeSubject('zur Bestätigung der E-Mail-Adresse', params.token),
       ...mailOpts,
     })
   }
@@ -77,7 +77,7 @@ export class ServerMailer {
   ) {
     // @TODO (later) handle locale in the template
     await this.sendTemplate('updateEmail', params, {
-      subject: this.codeSubject('email update', params.token),
+      subject: this.codeSubject('zur Änderung der E-Mail-Adresse', params.token),
       ...mailOpts,
     })
   }
@@ -97,7 +97,7 @@ export class ServerMailer {
         ).toString(),
       },
       {
-        subject: this.codeSubject('sign-in', params.token),
+        subject: this.codeSubject('für die Anmeldung', params.token),
         ...mailOpts,
       },
     )
@@ -105,15 +105,15 @@ export class ServerMailer {
 
   async sendPlcOperation(params: { token: string }, mailOpts: SendMailOptions) {
     await this.sendTemplate('plcOperation', params, {
-      subject: this.codeSubject('PLC update', params.token),
+      subject: this.codeSubject('zur Änderung der PLC-Identität', params.token),
       ...mailOpts,
     })
   }
 
-  // @NOTE a plain "Your X code is Y" subject lets mail clients such as Gmail
+  // @NOTE a plain "Y ist Ihr X-Code" subject lets mail clients such as Gmail
   // recognize the one-time code and offer to copy it.
   private codeSubject(purpose: string, token: string): string {
-    return `Your ${this.config.serviceName} ${purpose} code is ${token}`
+    return `${token} ist Ihr ${this.config.serviceName}-Code ${purpose}`
   }
 
   private async sendTemplate<K extends keyof typeof templates>(
