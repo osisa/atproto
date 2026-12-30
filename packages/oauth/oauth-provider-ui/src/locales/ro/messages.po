@@ -847,6 +847,10 @@ msgstr "Dacă vă actualizați adresa de e-mail, e-mailul A2F (dacă este activa
 msgid "If you're trying to change your handle or email, do so before you deactivate."
 msgstr "Dacă încercați să vă modificați identificatorul sau adresa de e-mail, faceți acest lucru înainte de a dezactiva."
 
+#: src/components/locale-selector.tsx
+msgid "Interface language selector"
+msgstr ""
+
 #: src/components/utils/handle.tsx
 msgid "Invalid Handle"
 msgstr "Identificator invalid"

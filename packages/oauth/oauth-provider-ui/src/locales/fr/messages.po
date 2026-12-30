@@ -842,6 +842,10 @@ msgstr "Si vous mettez à jour votre adresse email, la 2FA par email (si activé
 msgid "If you're trying to change your handle or email, do so before you deactivate."
 msgstr "Si vous souhaitez changer votre pseudo ou votre adresse email, faites-le avant de désactiver votre compte."
 
+#: src/components/locale-selector.tsx
+msgid "Interface language selector"
+msgstr ""
+
 #: src/components/utils/handle.tsx
 msgid "Invalid Handle"
 msgstr "Pseudo invalide"

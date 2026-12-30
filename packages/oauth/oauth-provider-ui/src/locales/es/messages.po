@@ -833,6 +833,10 @@ msgstr ""
 msgid "If you're trying to change your handle or email, do so before you deactivate."
 msgstr ""
 
+#: src/components/locale-selector.tsx
+msgid "Interface language selector"
+msgstr ""
+
 #: src/components/utils/handle.tsx
 msgid "Invalid Handle"
 msgstr ""

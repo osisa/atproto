@@ -2,6 +2,7 @@ import type { MessageDescriptor } from '@lingui/core'
 import { msg } from '@lingui/core/macro'
 import { useLingui } from '@lingui/react'
 import { type JSX, type ReactNode, useEffect } from 'react'
+import { LocaleSelector } from '#/components/locale-selector.tsx'
 import {
   Card,
   CardContent,
@@ -15,7 +16,6 @@ import { ShortLinkTitle } from '#/components/utils/link-title.tsx'
 import { useCustomizationData } from '#/contexts/customization.tsx'
 import type { Override } from '#/lib/util.ts'
 import { cn } from '#/lib/utils.ts'
-import { LocaleSelector } from '#/locales/locale-selector.tsx'
 
 export type AuthShellProps = Override<
   JSX.IntrinsicElements['div'],

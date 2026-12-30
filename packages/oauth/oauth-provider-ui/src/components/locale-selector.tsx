@@ -7,7 +7,7 @@ import {
   SelectValue,
 } from '#/components/ui/select.tsx'
 import { cn } from '#/lib/utils.ts'
-import { useLocaleContext } from './locale-provider.tsx'
+import { useLocaleContext } from '#/locales/locale-provider.tsx'
 
 export type LocaleSelectorProps = {
   className?: string

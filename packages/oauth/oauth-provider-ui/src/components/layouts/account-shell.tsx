@@ -5,6 +5,7 @@ import { Link, type LinkProps, useMatchRoute } from '@tanstack/react-router'
 import { ArrowLeftIcon, type LucideIcon } from 'lucide-react'
 import { type ReactNode, createContext, useContext } from 'react'
 import { AccountMenu } from '#/components/identity/account-menu.tsx'
+import { LocaleSelector } from '#/components/locale-selector.tsx'
 import { Button } from '#/components/ui/button.tsx'
 import { Separator } from '#/components/ui/separator.tsx'
 import {
@@ -24,7 +25,6 @@ import {
 import { LinkExternal } from '#/components/utils/link-external.tsx'
 import { ShortLinkTitle } from '#/components/utils/link-title.tsx'
 import { useCustomizationData } from '#/contexts/customization.tsx'
-import { LocaleSelector } from '#/locales/locale-selector.tsx'
 
 export type AccountShellTarget = Pick<LinkProps, 'to' | 'params'>
 

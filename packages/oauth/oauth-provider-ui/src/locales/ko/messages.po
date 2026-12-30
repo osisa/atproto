@@ -842,6 +842,10 @@ msgstr "이메일 주소를 변경하면 이메일 2단계 인증(켜져 있는 
 msgid "If you're trying to change your handle or email, do so before you deactivate."
 msgstr "핸들이나 이메일을 변경하려면 비활성화하기 전에 변경하세요."
 
+#: src/components/locale-selector.tsx
+msgid "Interface language selector"
+msgstr ""
+
 #: src/components/utils/handle.tsx
 msgid "Invalid Handle"
 msgstr "잘못된 핸들"

@@ -843,6 +843,10 @@ msgstr "Wenn Sie Ihre E-Mail-Adresse ändern, wird die 2FA per E-Mail (falls akt
 msgid "If you're trying to change your handle or email, do so before you deactivate."
 msgstr "Wenn Sie Ihren Handle oder Ihre E-Mail-Adresse ändern möchten, tun Sie das vor dem Deaktivieren."
 
+#: src/components/locale-selector.tsx
+msgid "Interface language selector"
+msgstr "Sprache der Oberfläche wählen"
+
 #: src/components/utils/handle.tsx
 msgid "Invalid Handle"
 msgstr "Ungültiger Handle"
