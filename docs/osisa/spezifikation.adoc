@@ -1,0 +1,177 @@
+= PDS mit deutscher Oberfläche: Spezifikation
+:toc: left
+:toclevels: 2
+:sectnums:
+:lang: de-CH
+
+Diese Spezifikation beschreibt, was der Fork leisten muss. Sie ist die Vorgabe,
+der Code folgt ihr. Jede Änderung beginnt hier.
+
+NOTE: Das Repository ist öffentlich. Hostnamen, Adressen, Kontonamen und
+Zugangsdaten stehen nicht hier, sondern in der internen Betriebsdokumentation.
+Beispiele verwenden `pds.example.com`.
+
+== Zweck
+
+Ein eigener Personal Data Server (PDS) für das AT Protocol, auf Deutsch in
+Schweizer Schreibweise, mit einer eigenen AppView. Grundlage ist
+`bluesky-social/atproto`.
+
+== Umgebungen
+
+[cols="1,3,2"]
+|===
+|Umgebung |Zweck |Image
+
+|Umstellungstest
+|Abgeschottete Kopie der Produktionsdaten ohne Netzwerk. Läuft nur während des Tests.
+|der zu prüfende Stand
+
+|Dev
+|Eigene Instanz mit eigener Domain und eigenen Daten. Hier wird jeder Stand zuerst ausgerollt.
+|Commit von `osisa`
+
+|Produktion
+|Die Instanz mit den echten Konten.
+|derselbe Commit, nachdem er auf Dev abgenommen ist
+|===
+
+E-1:: Dev und Produktion teilen keine Daten, Schlüssel oder Zugangsdaten.
+E-2:: In die Produktion kommt nur ein Image, das vorher auf Dev lief.
+
+== Branches
+
+B-1:: `main` bleibt unverändert und dient dem Abgleich mit Bluesky.
+B-2:: `osisa` enthält alle eigenen Änderungen. Ausgerollt wird nur von dort.
+
+== Registrierung und Einladungen
+
+R-1:: Ob ein Einladungscode nötig ist, bestimmt `PDS_INVITE_REQUIRED`.
+R-2:: Einladungen erstellt, wer das Admin-Passwort des Servers hat:
++
+[source,bash]
+----
+# 100 Codes, die je für ein Konto gelten
+deploy/pds/einladungen.sh https://pds.example.com 100
+
+# 1 Code, der für 100 Konten gilt
+deploy/pds/einladungen.sh https://pds.example.com 1 100
+----
++
+Das Skript fragt nach dem Admin-Passwort und gibt einen Code pro Zeile aus.
+R-3:: Das Admin-Passwort gibt vollen Zugriff auf den Server, auch zum Löschen
+von Konten. Es gehört in einen Passwortmanager, nie ins Repository.
+
+== Botschutz
+
+Bots registrieren sich direkt über die Schnittstelle
+`com.atproto.server.createAccount`. Ein Captcha auf der Webseite allein hält sie
+nicht auf. Es braucht deshalb beides:
+
+S-1:: hCaptcha auf der Registrierungsseite: `PDS_HCAPTCHA_SITE_KEY`,
+`PDS_HCAPTCHA_SECRET_KEY` und `PDS_HCAPTCHA_TOKEN_SALT` (zufälliger Wert).
+Erst wenn alle drei gesetzt sind, ist das Captcha aktiv.
+S-2:: `PDS_SIGNUP_WEB_ONLY=true` lehnt neue Konten über die Schnittstelle ab und
+nennt die Adresse der Registrierungsseite.
+S-3:: Der Umzug eines bestehenden Kontos auf den Server bleibt möglich. Er
+verlangt einen Nachweis des bisherigen Servers und ist damit kein Weg für neue
+Bot-Konten.
+
+Folge von S-2: Neue Konten entstehen nur noch im Browser unter `/account` oder
+im Anmeldefenster einer App mit OAuth, nicht mehr im Registrierungsformular der
+Bluesky-App.
+
+== Sprache
+
+L-1:: Anmeldung, Registrierung, Kontoverwaltung, Mails und Startseite sind
+deutsch, Schweizer Schreibweise (ss statt ß), Sie-Form.
+L-2:: Die Oberfläche richtet sich nach der Browsersprache und lässt sich
+umschalten. Mails und Startseite sind immer deutsch.
+L-3:: Neue Texte aus dem Abgleich mit Bluesky werden vor dem Ausrollen übersetzt.
+
+== Daten, Schlüssel und Zertifikate
+
+D-1:: Ein neues Image überschreibt keine Daten. Beim Start werden nur
+Datenbankänderungen ergänzt, die auch der ältere Stand noch lesen kann.
+D-2:: Unverändert bleiben müssen: Konten, Handles, Mailadressen, Passwörter,
+Signaturschlüssel, Stand der Repositories (CID und Revision) und Einladungen.
+D-3:: Bestehende Anmeldungen bleiben gültig, solange `PDS_JWT_SECRET` gleich
+bleibt. Die Identität der Konten hängt zusätzlich an
+`PDS_PLC_ROTATION_KEY_K256_PRIVATE_KEY_HEX`. Beide Werte werden nie geändert.
+D-4:: TLS-Zertifikate liegen im vorgelagerten Reverse Proxy und nicht im PDS.
+Ein neues Image berührt sie nicht.
+D-5:: Vor jedem Ausrollen in die Produktion wird das ganze Datenverzeichnis
+gesichert, bei angehaltenem Dienst.
+
+== Umstellungstest
+
+`deploy/pds/umstellung-testen.sh` prüft D-1 bis D-3 mit einer Kopie der Daten.
+Der Container hat kein Netzwerk: Er kann weder Mails senden noch Identitäten im
+öffentlichen Verzeichnis ändern.
+
+. Alter Stand startet auf der Kopie, eine Anmeldung wird erstellt.
+. Alle Werte aus D-2 werden erfasst.
+. Neuer Stand startet auf derselben Kopie. Die Werte müssen gleich sein, die
+Anmeldung von vorher und das Passwort müssen gelten, ein neuer Beitrag muss
+gespeichert werden.
+. Der alte Stand startet nochmals (Rückfall). Die Werte müssen weiterhin
+stimmen und der neue Beitrag muss lesbar sein.
+
+T-1:: Der Test muss ohne Fehler durchlaufen, bevor ein neuer Stand in die
+Produktion kommt.
+
+== CI/CD
+
+. Push auf `osisa`.
+. GitHub Actions (`.github/workflows/osisa-pds.yaml`) baut das Projekt und
+führt die Tests zu Registrierung, Einladungen, Mails, Umzug und Löschung aus.
+. Nur bei Erfolg entsteht das Image `ghcr.io/<Organisation>/atproto:pds-<Commit>`.
+. Dev wird auf dieses Image gestellt und abgenommen.
+. Umstellungstest mit einer Kopie der Produktionsdaten.
+. Freigabe durch den Betreiber.
+. Sicherung, dann Produktion auf dasselbe Image.
+
+C-1:: Ausgerollt wird immer ein Image mit Commit im Namen, nie ein
+bewegliches Tag. So ist jederzeit klar, was läuft, und der Rückfall ist das
+vorherige Image.
+C-2:: Kein automatisches Ausrollen in die Produktion.
+
+== Abnahme
+
+[cols="1,4"]
+|===
+|Umgebung |Prüfung
+
+|Dev
+|`/xrpc/_health` antwortet. `/account` ist deutsch. Registrierung im Browser
+funktioniert, Mail kommt an und ist deutsch. Registrierung über die
+Schnittstelle wird abgelehnt (S-2).
+
+|Produktion
+|`/xrpc/_health` antwortet. Anzahl Konten wie vorher. Anmeldung eines
+bestehenden Kontos funktioniert. AppView meldet keinen Fehler. Registrierung
+ohne Einladungscode wird abgelehnt, wenn R-1 es verlangt.
+|===
+
+== Rückfall
+
+. Dienst auf das vorherige Image stellen.
+. Reicht das nicht: Dienst stoppen, Sicherung aus D-5 zurückspielen, vorheriges
+Image starten.
+
+== Arbeitsweise mit Claude
+
+A-1:: Zuerst wird diese Spezifikation angepasst und freigegeben, danach setzt
+Claude die Änderung im Repository um.
+A-2:: Wissen für Claude gehört ins Repository: Regeln in `CLAUDE.md`, Abläufe als
+Skill unter `.agents/skills/` (erreichbar über `.claude/skills`).
+A-3:: Jede Anforderung hat eine Kennung (zum Beispiel S-2). Commits und Tests
+nennen sie, wo es passt.
+A-4:: Claude rollt nichts in die Produktion aus und löscht keine Konten ohne
+ausdrückliche Freigabe des Betreibers.
+
+== Abgleich mit Bluesky
+
+. `main` mit `bluesky-social/atproto` abgleichen.
+. `main` in `osisa` übernehmen, Konflikte lösen, L-3 beachten.
+. Weiter wie unter CI/CD.

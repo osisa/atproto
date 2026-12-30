@@ -986,6 +986,10 @@ msgstr ""
 msgid "No matches"
 msgstr "一致なし"
 
+#: src/components/ui/toast.tsx
+msgid "Notifications"
+msgstr "Notifications"
+
 #: src/components/reset-password-view.tsx
 msgid "Okay"
 msgstr "OK"
@@ -1775,11 +1779,3 @@ msgstr "ユーザー名が更新されました。"
 #: src/components/forms/fields/new-handle-field.tsx
 msgid "yourname"
 msgstr "あなたの名前"
-
-#: src/locales/locale-selector.tsx
-msgid "Interface language selector"
-msgstr "Interface language selector"
-
-#: src/components/ui/toast.tsx
-msgid "Notifications"
-msgstr "Notifications"

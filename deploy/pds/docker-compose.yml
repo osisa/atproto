@@ -41,6 +41,12 @@ services:
       # Leer: neue Beiträge werden nicht ans Bluesky-Netz gemeldet.
       PDS_CRAWLERS: ${PDS_CRAWLERS:-}
       PDS_INVITE_REQUIRED: ${PDS_INVITE_REQUIRED:-true}
+      # Botschutz (Spezifikation S-1, S-2): Captcha auf der Registrierungsseite
+      # und keine neuen Konten direkt über die Schnittstelle.
+      PDS_SIGNUP_WEB_ONLY: ${PDS_SIGNUP_WEB_ONLY:-false}
+      PDS_HCAPTCHA_SITE_KEY: ${PDS_HCAPTCHA_SITE_KEY:-}
+      PDS_HCAPTCHA_SECRET_KEY: ${PDS_HCAPTCHA_SECRET_KEY:-}
+      PDS_HCAPTCHA_TOKEN_SALT: ${PDS_HCAPTCHA_TOKEN_SALT:-}
       PDS_RATE_LIMITS_ENABLED: 'true'
       PDS_EMAIL_SMTP_URL: ${PDS_EMAIL_SMTP_URL:-}
       PDS_EMAIL_FROM_ADDRESS: ${PDS_EMAIL_FROM_ADDRESS:-}

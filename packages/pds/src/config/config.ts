@@ -408,6 +408,7 @@ export const envToCfg = (env: ServerEnvironment): ServerConfig => {
     identity: identityCfg,
     entryway: entrywayCfg,
     invites: invitesCfg,
+    signup: { webOnly: env.signupWebOnly ?? false },
     email: emailCfg,
     moderationEmail: moderationEmailCfg,
     subscription: subscriptionCfg,
@@ -435,6 +436,7 @@ export type ServerConfig = {
   identity: IdentityConfig
   entryway: EntrywayConfig | null
   invites: InvitesConfig
+  signup: SignupConfig
   email: EmailConfig | null
   moderationEmail: EmailConfig | null
   subscription: SubscriptionConfig
@@ -627,6 +629,15 @@ export type InvitesConfig =
   | {
       required: false
     }
+
+export type SignupConfig = {
+  /**
+   * Refuses new accounts through `com.atproto.server.createAccount`, which has
+   * no captcha, leaving only the sign-up page. Migrating an existing DID stays
+   * possible, as it needs service auth from that DID.
+   */
+  webOnly: boolean
+}
 
 export type EmailConfig = {
   smtpUrl: string

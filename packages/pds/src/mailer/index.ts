@@ -66,7 +66,10 @@ export class ServerMailer {
   ) {
     // @TODO (later) handle locale in the template
     await this.sendTemplate('confirmEmail', params, {
-      subject: this.codeSubject('zur Bestätigung der E-Mail-Adresse', params.token),
+      subject: this.codeSubject(
+        'zur Bestätigung der E-Mail-Adresse',
+        params.token,
+      ),
       ...mailOpts,
     })
   }
@@ -77,7 +80,10 @@ export class ServerMailer {
   ) {
     // @TODO (later) handle locale in the template
     await this.sendTemplate('updateEmail', params, {
-      subject: this.codeSubject('zur Änderung der E-Mail-Adresse', params.token),
+      subject: this.codeSubject(
+        'zur Änderung der E-Mail-Adresse',
+        params.token,
+      ),
       ...mailOpts,
     })
   }

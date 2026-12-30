@@ -22,6 +22,9 @@ export function readEnv() {
       ?.split(',')
       .map((addr) => addr.trim()),
 
+    // Anmeldung nur über die Webseite (/account), damit das Captcha greift
+    signupWebOnly: envBool('PDS_SIGNUP_WEB_ONLY'),
+
     // hCaptcha
     hcaptchaSiteKey: envStr('PDS_HCAPTCHA_SITE_KEY'),
     hcaptchaSecretKey: envStr('PDS_HCAPTCHA_SECRET_KEY'),

@@ -992,6 +992,10 @@ msgstr ""
 msgid "No matches"
 msgstr "Nicio potrivire"
 
+#: src/components/ui/toast.tsx
+msgid "Notifications"
+msgstr "Notifications"
+
 #: src/components/reset-password-view.tsx
 msgid "Okay"
 msgstr "Ok"
@@ -1781,11 +1785,3 @@ msgstr "Numele de utilizator a fost actualizat."
 #: src/components/forms/fields/new-handle-field.tsx
 msgid "yourname"
 msgstr "numele dvs."
-
-#: src/locales/locale-selector.tsx
-msgid "Interface language selector"
-msgstr "Interface language selector"
-
-#: src/components/ui/toast.tsx
-msgid "Notifications"
-msgstr "Notifications"

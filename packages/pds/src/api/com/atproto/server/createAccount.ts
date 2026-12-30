@@ -329,6 +329,14 @@ const validateInputsForLocalPds = async (
     )
   }
 
+  // @NOTE Bringing a DID is checked against the service auth further down.
+  if (ctx.cfg.signup.webOnly && !input.did) {
+    const url = new URL('/account', ctx.cfg.service.publicUrl)
+    throw new InvalidRequestError(
+      `Neue Konten bitte im Browser erstellen: ${url}`,
+    )
+  }
+
   if (ctx.cfg.invites.required && !inviteCode) {
     throw new InvalidRequestError(
       'No invite code provided',

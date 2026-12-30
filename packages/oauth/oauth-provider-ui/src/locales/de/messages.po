@@ -988,6 +988,10 @@ msgstr "Kein Zugriff."
 msgid "No matches"
 msgstr "Keine Treffer"
 
+#: src/components/ui/toast.tsx
+msgid "Notifications"
+msgstr "Benachrichtigungen"
+
 #: src/components/reset-password-view.tsx
 msgid "Okay"
 msgstr "OK"
@@ -1777,11 +1781,3 @@ msgstr "Ihr Benutzername wurde geändert."
 #: src/components/forms/fields/new-handle-field.tsx
 msgid "yourname"
 msgstr "ihrname"
-
-#: src/locales/locale-selector.tsx
-msgid "Interface language selector"
-msgstr "Sprache der Oberfläche wählen"
-
-#: src/components/ui/toast.tsx
-msgid "Notifications"
-msgstr "Benachrichtigungen"

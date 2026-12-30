@@ -94,7 +94,7 @@ describe('email confirmation', () => {
     expect(mail.subject).toBe(
       `${params.token} ist Ihr Development PDS-Code zur Bestätigung der E-Mail-Adresse`,
     )
-    expect(mail.html).toContain('Confirm your email')
+    expect(mail.html).toContain('E-Mail-Adresse bestätigen')
     tokens.confirmToken = params.token
 
     expect(tokens.confirmToken).toBeDefined()
@@ -194,7 +194,7 @@ describe('email confirmation', () => {
     expect(mail.subject).toBe(
       `${params.token} ist Ihr Development PDS-Code zur Änderung der E-Mail-Adresse`,
     )
-    expect(mail.html).toContain('Update your email')
+    expect(mail.html).toContain('E-Mail-Adresse ändern')
 
     tokens.updateToken = params.token
 

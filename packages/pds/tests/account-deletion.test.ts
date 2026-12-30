@@ -75,7 +75,7 @@ describe('account deletion', () => {
     expect(mail.subject).toBe(
       `${params.token} ist Ihr Development PDS-Code zum Löschen des Kontos`,
     )
-    expect(mail.html).toContain('To permanently delete your account')
+    expect(mail.html).toContain('Um Ihr Konto endgültig zu löschen')
 
     deletion.token = params.token
   })
